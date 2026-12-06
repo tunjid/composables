@@ -23,7 +23,11 @@ kotlin {
     applyDefaultHierarchyTemplate()
     androidLibrary {
         namespace = "com.tunjid.composables.${project.name}"
-        compileSdk = 37
+        compileSdk {
+            version = release(37) {
+                minorApiLevel = 1
+            }
+        }
         minSdk = 23
     }
     jvm {
